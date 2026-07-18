@@ -60,10 +60,19 @@ section {
     display: flex;
     justify-content: space-between;
     align-items: center;
+    gap: 20px;
     padding: 18px 60px;
+    min-height: 92px;
     background-color: rgba(255, 255, 255, 0.95);
     backdrop-filter: blur(10px);
     box-shadow: 0 2px 16px rgba(0, 0, 0, 0.04);
+    transition: padding 0.3s ease, min-height 0.3s ease, box-shadow 0.3s ease;
+}
+
+.cabecalho.compact {
+    padding: 12px 60px;
+    min-height: 72px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
 }
 
 .titulo-cabecalho {
@@ -73,17 +82,30 @@ section {
     margin: 0;
     letter-spacing: 0.08em;
     text-decoration: none;
+    transition: opacity 0.3s ease;
+}
+
+.logo-link {
+    display: flex;
+    align-items: center;
+    justify-content: center;
 }
 
 .logo {
     max-width: 175px;
     height: auto;
+    transition: max-width 0.3s ease;
+}
+
+.cabecalho.compact .logo {
+    max-width: 140px;
 }
 
 .grupo-direita {
     display: flex;
     align-items: center;
     justify-content: flex-end;
+    position: relative;
 }
 
 .topicos {
@@ -101,6 +123,41 @@ section {
 
 .link-topico:hover {
     color: var(--preto);
+}
+
+.menu-toggle {
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    width: 44px;
+    height: 44px;
+    border: none;
+    background: transparent;
+    padding: 0;
+    cursor: pointer;
+}
+
+.menu-toggle span {
+    display: block;
+    width: 24px;
+    height: 2px;
+    border-radius: 2px;
+    background: var(--preto);
+    transition: transform 0.3s ease, opacity 0.3s ease;
+}
+
+.menu-toggle.active span:nth-child(1) {
+    transform: translateY(6px) rotate(45deg);
+}
+
+.menu-toggle.active span:nth-child(2) {
+    opacity: 0;
+}
+
+.menu-toggle.active span:nth-child(3) {
+    transform: translateY(-6px) rotate(-45deg);
 }
 
 .conteudo-principal {
@@ -434,6 +491,10 @@ footer {
         padding: 16px 24px;
     }
 
+    .cabecalho.compact {
+        padding: 12px 24px;
+    }
+
     footer {
         padding: 40px 24px;
     }
@@ -441,19 +502,72 @@ footer {
 
 @media (max-width: 768px) {
     .cabecalho {
-        flex-direction: column;
+        flex-direction: row;
         gap: 12px;
-        padding: 18px 20px;
+        padding: 14px 20px;
+        min-height: 72px;
         text-align: center;
     }
 
+    .cabecalho.compact {
+        padding: 10px 20px;
+        min-height: 60px;
+    }
+
+    .titulo-cabecalho {
+        display: none;
+    }
+
+    .logo-link {
+        margin-right: auto;
+    }
+
+    .logo {
+        max-width: 130px;
+    }
+
+    .cabecalho.compact .logo {
+        max-width: 112px;
+    }
+
     .grupo-direita {
-        justify-content: center;
+        justify-content: flex-end;
+        margin-left: auto;
+    }
+
+    .menu-toggle {
+        display: flex;
     }
 
     .topicos {
-        flex-wrap: wrap;
-        justify-content: center;
+        position: absolute;
+        top: calc(100% + 10px);
+        right: 0;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+        min-width: 210px;
+        padding: 16px 18px;
+        border-radius: 18px;
+        background: rgba(255, 255, 255, 0.98);
+        border: 1px solid rgba(0, 0, 0, 0.06);
+        box-shadow: var(--sombra);
+        opacity: 0;
+        pointer-events: none;
+        transform: translateY(-8px);
+        transition: opacity 0.3s ease, transform 0.3s ease;
+    }
+
+    .topicos.show {
+        opacity: 1;
+        pointer-events: auto;
+        transform: translateY(0);
+    }
+
+    .link-topico {
+        font-size: 16px;
+        width: 100%;
+        padding: 4px 0;
     }
 
     section {

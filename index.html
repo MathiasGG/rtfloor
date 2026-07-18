@@ -7,20 +7,25 @@
     <meta name="description" content="RTFLOOR - Especialistas em pisos, revestimentos e acabamentos impecáveis.">
     <title>RtFloor</title>
     <link rel="stylesheet" href="style.css">
-    <style>
-        @import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap');
-    </style>
 </head>
 
 <body>
 
-    <header class="cabecalho">
+    <header class="cabecalho" id="cabecalho">
         <a class="titulo-cabecalho" href="#sobre">RTFLOOR</a>
 
-        <img class="logo" src="assets/Logo.png" alt="Logo da loja">
+        <a class="logo-link" href="#sobre" aria-label="Início">
+            <img class="logo" src="assets/Logo.png" alt="Logo da loja">
+        </a>
 
         <div class="grupo-direita">
-            <nav class="topicos">
+            <button class="menu-toggle" type="button" aria-label="Abrir menu" aria-expanded="false">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+
+            <nav class="topicos" id="menu-principal">
                 <a class="link-topico" href="#diferenciais">Diferenciais</a>
                 <a class="link-topico" href="#servicos">Serviços</a>
                 <a class="link-topico" href="#orcamento">Orçamento</a>
@@ -29,14 +34,13 @@
     </header>
 
     <main class="conteudo">
-
         <section class="conteudo-principal reveal" id="sobre">
             <div class="hero-card">
                 <p class="tag">Pisos e acabamentos com excelência</p>
                 <h1 class="titulo">Sobre a empresa</h1>
                 <h2 class="subtitulo">
                     A RTFLOOR nasceu com o propósito de entregar
-                    acabamento impecável, de qualidadez
+                    acabamento impecável, de qualidade
                     e <strong>atendimento personalizado</strong> para transformar ambientes.
                 </h2>
             </div>
@@ -46,12 +50,12 @@
             <div class="painel-card">
                 <h2 class="titulo-diferenciais">Nossos diferenciais</h2>
                 <div class="lista-grid">
-                    <div class="item-card"><span>✅ Atendimento rápido</span></div>
-                    <div class="item-card"><span>✅ Orçamento gratuito</span></div>
-                    <div class="item-card"><span>✅ Instalação especializada</span></div>
-                    <div class="item-card"><span>✅ Materiais de qualidade</span></div>
-                    <div class="item-card"><span>✅ Acabamento impecável</span></div>
-                    <div class="item-card"><span>✅ Garantia do serviço</span></div>
+                    <div class="item-card"><span>Atendimento rápido</span></div>
+                    <div class="item-card"><span>Orçamento gratuito</span></div>
+                    <div class="item-card"><span>Instalação especializada</span></div>
+                    <div class="item-card"><span>Materiais de qualidade</span></div>
+                    <div class="item-card"><span>Acabamento impecável</span></div>
+                    <div class="item-card"><span>Garantia do serviço</span></div>
                 </div>
             </div>
         </section>
@@ -60,11 +64,11 @@
             <div class="painel-card">
                 <h2 class="titulo-serviços">Nossos serviços</h2>
                 <div class="lista-grid">
-                    <div class="item-card"><span>🔹 Instalação de pisos e revestimentos</span></div>
-                    <div class="item-card"><span>🔹 Reformas e reparos</span></div>
-                    <div class="item-card"><span>🔹 Acabamento de interiores comerciais ou residenciais</span></div>
-                    <div class="item-card"><span>🔹 Consultoria em design de interiores</span></div>
-                    <div class="item-card"><span>🔹 Manutenção e conservação de ambientes</span></div>
+                    <div class="item-card"><span>Instalação de pisos e revestimentos</span></div>
+                    <div class="item-card"><span>Reformas e reparos</span></div>
+                    <div class="item-card"><span>Acabamento de interiores comerciais ou residenciais</span></div>
+                    <div class="item-card"><span>Consultoria em design de interiores</span></div>
+                    <div class="item-card"><span>Manutenção e conservação de ambientes</span></div>
                 </div>
             </div>
         </section>
@@ -108,7 +112,6 @@
                 </div>
             </div>
         </section>
-
     </main>
 
     <footer>
@@ -118,9 +121,6 @@
             <div class="redes-sociais">
                 <a href="https://github.com/MathiasGG" target="_blank" aria-label="Facebook">
                     <img src="assets/facebooklogo.png" alt="Facebook da empresa">
-                </a>
-                <a href="https://github.com/MathiasGG" target="_blank" aria-label="YouTube">
-                    <img src="assets/youtubelogo.png" alt="YouTube da empresa">
                 </a>
                 <a href="https://github.com/MathiasGG" target="_blank" aria-label="Instagram">
                     <img src="assets/instagramlogo.png" alt="Instagram da empresa">
@@ -191,24 +191,73 @@
             currentSlide = index;
         }
 
-        prevButton.addEventListener('click', () => {
-            const index = (currentSlide - 1 + slides.length) % slides.length;
-            showSlide(index);
-        });
+        if (prevButton && nextButton) {
+            prevButton.addEventListener('click', () => {
+                const index = (currentSlide - 1 + slides.length) % slides.length;
+                showSlide(index);
+            });
 
-        nextButton.addEventListener('click', () => {
-            const index = (currentSlide + 1) % slides.length;
-            showSlide(index);
-        });
+            nextButton.addEventListener('click', () => {
+                const index = (currentSlide + 1) % slides.length;
+                showSlide(index);
+            });
+        }
 
         dots.forEach((dot, index) => {
             dot.addEventListener('click', () => showSlide(index));
         });
 
-        setInterval(() => {
-            const index = (currentSlide + 1) % slides.length;
-            showSlide(index);
-        }, 10000);
+        if (slides.length > 0) {
+            setInterval(() => {
+                const index = (currentSlide + 1) % slides.length;
+                showSlide(index);
+            }, 10000);
+        }
+
+        const header = document.getElementById('cabecalho');
+        const toggleButton = document.querySelector('.menu-toggle');
+        const menu = document.querySelector('.topicos');
+
+        function updateHeaderState() {
+            if (header) {
+                header.classList.toggle('compact', window.scrollY > 40);
+            }
+        }
+
+        window.addEventListener('scroll', updateHeaderState, { passive: true });
+        updateHeaderState();
+
+        if (toggleButton && menu) {
+            toggleButton.addEventListener('click', () => {
+                const isOpen = menu.classList.toggle('show');
+                toggleButton.classList.toggle('active', isOpen);
+                toggleButton.setAttribute('aria-expanded', String(isOpen));
+            });
+
+            menu.querySelectorAll('a').forEach(link => {
+                link.addEventListener('click', () => {
+                    menu.classList.remove('show');
+                    toggleButton.classList.remove('active');
+                    toggleButton.setAttribute('aria-expanded', 'false');
+                });
+            });
+
+            document.addEventListener('click', (event) => {
+                if (!menu.contains(event.target) && !toggleButton.contains(event.target)) {
+                    menu.classList.remove('show');
+                    toggleButton.classList.remove('active');
+                    toggleButton.setAttribute('aria-expanded', 'false');
+                }
+            });
+
+            window.addEventListener('resize', () => {
+                if (window.innerWidth > 768) {
+                    menu.classList.remove('show');
+                    toggleButton.classList.remove('active');
+                    toggleButton.setAttribute('aria-expanded', 'false');
+                }
+            });
+        }
     </script>
 
 </body>
